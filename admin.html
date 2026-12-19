@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <title>Espace gérant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+
+  <div class="demo-banner" id="demo-banner" hidden>
+    Mode démo : cet espace ne montre que les données de cet appareil, sans connexion. Connectez Firebase pour recevoir les vraies commandes (voir LISEZMOI.md).
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Retour au site">
+      <img class="brand-mark" src="images/mark.png" alt="" width="48" height="34">
+      <span class="brand-word" id="brand-name">Mirana</span>
+    </a>
+    <span class="admin-tag">Espace gérant</span>
+    <div class="header-actions" style="margin-left:auto">
+      <a class="btn btn-ghost" href="index.html">Voir le site</a>
+      <button class="btn btn-outline" id="signout" type="button" hidden>Se déconnecter</button>
+    </div>
+  </header>
+
+  <main class="admin-wrap wrap">
+
+    <section id="login" hidden>
+      <h1>Connexion</h1>
+      <form class="form-card narrow" id="login-form" novalidate>
+        <div class="field">
+          <label for="lg-email">Adresse e-mail</label>
+          <input type="email" id="lg-email" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="lg-pass">Mot de passe</label>
+          <input type="password" id="lg-pass" autocomplete="current-password">
+        </div>
+        <p class="error" id="login-msg" role="alert"></p>
+        <button class="btn btn-solid" type="submit">Se connecter</button>
+      </form>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" id="tabbtn-orders" type="button" role="tab" aria-selected="true">Commandes</button>
+        <button class="tab" id="tabbtn-news" type="button" role="tab" aria-selected="false">Nouveautés</button>
+        <button class="tab" id="tabbtn-reviews" type="button" role="tab" aria-selected="false">Avis</button>
+      </div>
+
+      <div id="tab-orders" role="tabpanel" aria-labelledby="tabbtn-orders">
+        <div class="toolbar">
+          <h1>Commandes</h1>
+          <button class="btn btn-outline btn-sm" id="refresh" type="button">Actualiser</button>
+        </div>
+        <div id="orders-list"></div>
+      </div>
+
+      <div id="tab-news" role="tabpanel" aria-labelledby="tabbtn-news" hidden>
+        <h1>Nouveautés</h1>
+        <form class="form-card admin-form" id="news-form" novalidate>
+          <div class="field">
+            <label for="nw-title">Titre</label>
+            <input type="text" id="nw-title" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="nw-text">Texte</label>
+            <textarea id="nw-text" maxlength="1000"></textarea>
+          </div>
+          <p class="error" id="news-msg" role="alert"></p>
+          <button class="btn btn-solid" type="submit">Publier</button>
+        </form>
+        <div id="news-admin-list"></div>
+      </div>
+
+      <div id="tab-reviews" role="tabpanel" aria-labelledby="tabbtn-reviews" hidden>
+        <h1>Avis</h1>
+        <div id="reviews-admin-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="util.js"></script>
+  <script src="db.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

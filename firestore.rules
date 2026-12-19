@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // REMPLACEZ par l'adresse e-mail du compte gérant créé dans Firebase Authentication
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'gerant@exemple.com';
+    }
+
+    // Avis : tout le monde lit et peut écrire un avis valide ; seul le gérant modifie ou supprime
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['name', 'rating', 'text', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 50
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 600
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    // Nouveautés : tout le monde lit, seul le gérant publie
+    match /news/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Commandes : tout le monde peut en envoyer une, seul le gérant les voit
+    match /orders/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'mode', 'address', 'note', 'items', 'total', 'status', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 5 && request.resource.data.phone.size() <= 30
+        && request.resource.data.mode is string && request.resource.data.mode.size() <= 40
+        && request.resource.data.address is string && request.resource.data.address.size() <= 200
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 40
+        && request.resource.data.total is number
+        && request.resource.data.status == 'nouvelle'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

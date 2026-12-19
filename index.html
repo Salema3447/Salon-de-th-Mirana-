@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salon de thé Mirana</title>
+  <meta name="description" content="Salon de thé Mirana à Antsirabe, qui favorise les plats locaux : la carte avec les prix, les nouveautés et les avis des clients. Commandez par téléphone ou directement sur le site.">
+  <meta name="theme-color" content="#2e1b13">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="demo-banner" id="demo-banner" hidden>
+    Mode démo : les avis, nouveautés et commandes restent sur cet appareil et ne sont pas transmis au salon. Connectez Firebase pour les partager (voir LISEZMOI.md).
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Mirana, accueil">
+      <img class="brand-mark" src="images/mark.png" alt="" width="48" height="34">
+      <span class="brand-word" id="brand-name">Mirana</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#carte">La carte</a>
+      <a href="#nouveautes">Nouveautés</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#avis">Avis</a>
+      <a href="#commander">Commander</a>
+      <a href="#" data-tel class="nav-call">Appeler</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost call-link" href="#" data-tel>Appeler</a>
+      <button class="btn btn-solid" id="open-cart" type="button">Panier <span class="count" id="cart-count">0</span></button>
+      <button class="btn btn-ghost menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1 id="hero-title">Salon de thé Mirana</h1>
+        <p class="hero-city">Antsirabe</p>
+        <p class="lead">Les plats locaux à l'honneur : petit-déjeuner et plats malagasy, grillades, et aussi des saveurs d'ailleurs. Commandez par téléphone, ou ici en deux minutes.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#carte">Voir la carte</a>
+          <a class="btn btn-outline" href="#" data-tel>Appeler le salon</a>
+        </div>
+      </div>
+      <figure class="hero-cup">
+        <span class="vessel hero-vessel" id="hero-vessel" aria-hidden="true">
+          <i class="saucer"></i><i class="rim"></i><i class="liquor"></i><i class="handle"></i>
+        </span>
+        <figcaption id="hero-caption"></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="carte">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>La carte</h2>
+          <p>Prix en ariary. Ajoutez vos choix au panier, ou appelez le salon pour commander.</p>
+        </div>
+        <div class="menu-tools">
+          <label class="visually-hidden" for="menu-search">Rechercher dans la carte</label>
+          <input type="search" id="menu-search" placeholder="Rechercher un plat ou une boisson" autocomplete="off">
+          <div class="chips" id="chips" role="group" aria-label="Catégories de la carte"></div>
+        </div>
+        <p class="hint" id="menu-status" role="status"></p>
+        <div id="menu"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="nouveautes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Nouveautés</h2>
+        </div>
+        <div id="news-list"></div>
+        <button class="btn btn-outline" id="news-more" type="button" hidden>Afficher plus</button>
+      </div>
+    </section>
+
+    <section class="section" id="a-propos">
+      <div class="wrap about-grid">
+        <div>
+          <h2>À propos du salon</h2>
+          <div class="about-body" id="about-body"></div>
+        </div>
+        <dl class="facts" id="facts"></dl>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="avis">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Avis des clients</h2>
+        </div>
+        <div class="reviews-layout">
+          <div>
+            <div class="rating-summary" id="rating-summary" hidden>
+              <span class="rating-big" id="rating-avg"></span>
+              <div>
+                <span class="stars" id="rating-stars" role="img"></span>
+                <div class="hint" id="rating-count"></div>
+              </div>
+            </div>
+            <div id="review-list"></div>
+            <button class="btn btn-outline" id="reviews-more" type="button" hidden>Afficher plus d'avis</button>
+          </div>
+
+          <form class="form-card" id="review-form" novalidate>
+            <h3>Laisser un avis</h3>
+            <fieldset class="field fieldset-plain">
+              <legend>Votre note</legend>
+              <div class="rate" id="rate">
+                <input type="radio" name="rating" id="r5" value="5"><label for="r5"><span aria-hidden="true">★</span><span class="visually-hidden">5 étoiles</span></label>
+                <input type="radio" name="rating" id="r4" value="4"><label for="r4"><span aria-hidden="true">★</span><span class="visually-hidden">4 étoiles</span></label>
+                <input type="radio" name="rating" id="r3" value="3"><label for="r3"><span aria-hidden="true">★</span><span class="visually-hidden">3 étoiles</span></label>
+                <input type="radio" name="rating" id="r2" value="2"><label for="r2"><span aria-hidden="true">★</span><span class="visually-hidden">2 étoiles</span></label>
+                <input type="radio" name="rating" id="r1" value="1"><label for="r1"><span aria-hidden="true">★</span><span class="visually-hidden">1 étoile</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="rv-name">Votre prénom</label>
+              <input type="text" id="rv-name" name="name" maxlength="50" autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label for="rv-text">Votre commentaire</label>
+              <textarea id="rv-text" name="text" maxlength="600"></textarea>
+            </div>
+            <input class="trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p id="review-msg" class="hint" role="status"></p>
+            <button class="btn btn-solid" type="submit">Publier mon avis</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commander">
+      <div class="wrap">
+        <h2>Commander</h2>
+        <div class="order-ways">
+          <div class="way">
+            <h3>Par téléphone</h3>
+            <p>Appelez le salon : on note votre commande.</p>
+            <a class="phone-big" href="#" data-tel data-tel-show></a>
+          </div>
+          <div class="way">
+            <h3>Sur le site</h3>
+            <p>Ajoutez des produits depuis la carte, puis envoyez votre commande en indiquant votre nom et votre numéro.</p>
+            <button class="btn btn-solid" id="order-site" type="button">Ouvrir le panier</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-logo" src="images/logo.png" alt="Mirana, Antsirabe" width="150" height="148">
+    <div class="footer-info">
+      <p id="footer-text"></p>
+      <p><a href="#" data-tel data-tel-show></a></p>
+      <p><a href="admin.html">Espace gérant</a></p>
+    </div>
+  </footer>
+
+  <!-- Panier et commande -->
+  <div class="overlay" id="cart-overlay" hidden></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">Votre panier</h2>
+      <button class="btn btn-ghost btn-sm" id="close-cart" type="button">Fermer</button>
+    </div>
+
+    <div class="cart-scroll" id="cart-main">
+      <div id="cart-items"></div>
+      <div class="cart-total"><span>Total</span><span id="cart-total">0 Ar</span></div>
+
+      <form id="order-form" class="order-form" novalidate>
+        <h3>Vos coordonnées</h3>
+        <div class="field">
+          <label for="of-name">Nom</label>
+          <input type="text" id="of-name" name="name" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="of-phone">Téléphone</label>
+          <input type="tel" id="of-phone" name="phone" maxlength="30" autocomplete="tel">
+        </div>
+        <fieldset class="field fieldset-plain">
+          <legend>Retrait ou livraison</legend>
+          <div class="radio-row" id="mode-row"></div>
+        </fieldset>
+        <div class="field" id="addr-field" hidden>
+          <label for="of-address">Adresse de livraison</label>
+          <textarea id="of-address" name="address" maxlength="200" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="of-note">Précisions (facultatif)</label>
+          <textarea id="of-note" name="note" maxlength="300" rows="2"></textarea>
+          <span class="hint">Heure souhaitée, allergies, etc.</span>
+        </div>
+        <input class="trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p id="order-msg" class="error" role="alert"></p>
+        <button class="btn btn-solid" id="send-order" type="submit" disabled>Envoyer la commande</button>
+        <p class="hint">Vous préférez appeler ? <a href="#" data-tel data-tel-show></a></p>
+      </form>
+    </div>
+
+    <div class="cart-scroll" id="cart-done" hidden>
+      <h3>Commande envoyée</h3>
+      <p id="done-code"></p>
+      <p id="done-text"></p>
+      <p class="error" id="done-demo" hidden>Mode démo : cette commande n'a pas été transmise au salon. Pour commander, appelez le salon.</p>
+      <button class="btn btn-solid" id="done-close" type="button">Fermer</button>
+    </div>
+  </aside>
+
+  <div id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="util.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
